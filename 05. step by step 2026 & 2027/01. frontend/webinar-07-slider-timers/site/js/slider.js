@@ -1,5 +1,6 @@
 // ==========================================================================
-// СмартОфис — Вебинар 07: Модуль интерактивного слайдера (slider.js)
+// СмартОфис — Модуль интерактивного слайдера (slider.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
 function initSlider() {
@@ -8,15 +9,14 @@ function initSlider() {
   const prevBtn = document.querySelector('.slider-prev');
   const nextBtn = document.querySelector('.slider-next');
 
-  // Если слайдера на текущей странице нет, прерываем выполнение
-  if (slides.length === 0) return;
+  if (slides.length === 0) {
+    return;
+  }
 
   let currentSlide = 0;
   let timerId = null;
 
-  // Функция переключения активного слайда
   function showSlide(index) {
-    // Зацикливание слайдов: после последнего идет первый, перед первым — последний
     if (index >= slides.length) {
       currentSlide = 0;
     } else if (index < 0) {
@@ -25,23 +25,23 @@ function initSlider() {
       currentSlide = index;
     }
 
-    // Переключаем класс active у всех слайдов
-    slides.forEach(function (slide, idx) {
-      if (idx === currentSlide) {
-        slide.classList.add('active');
+    // Переключаем активный класс у слайдов
+    for (let i = 0; i < slides.length; i++) {
+      if (i === currentSlide) {
+        slides[i].classList.add('active');
       } else {
-        slide.classList.remove('active');
+        slides[i].classList.remove('active');
       }
-    });
+    }
 
-    // Переключаем класс active у индикаторных точек
-    dots.forEach(function (dot, idx) {
-      if (idx === currentSlide) {
-        dot.classList.add('active');
+    // Переключаем активный класс у точек
+    for (let i = 0; i < dots.length; i++) {
+      if (i === currentSlide) {
+        dots[i].classList.add('active');
       } else {
-        dot.classList.remove('active');
+        dots[i].classList.remove('active');
       }
-    });
+    }
   }
 
   function nextSlide() {
@@ -52,20 +52,17 @@ function initSlider() {
     showSlide(currentSlide - 1);
   }
 
-  // Запуск автопрокрутки слайдов каждые 3.5 секунды через setInterval
   function startAutoPlay() {
     stopAutoPlay();
-    timerId = setInterval(nextSlide, 3500);
+    timerId = setInterval(nextSlide, 3000);
   }
 
-  // Остановка таймера через clearInterval
   function stopAutoPlay() {
     if (timerId) {
       clearInterval(timerId);
     }
   }
 
-  // Слушатели клика по стрелкам слайдера
   if (nextBtn) {
     nextBtn.addEventListener('click', function () {
       nextSlide();
@@ -80,14 +77,12 @@ function initSlider() {
     });
   }
 
-  // Слушатель клика по точкам
-  dots.forEach(function (dot, idx) {
-    dot.addEventListener('click', function () {
-      showSlide(idx);
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].addEventListener('click', function () {
+      showSlide(i);
       startAutoPlay();
     });
-  });
+  }
 
-  // Запускаем автопрокрутку при загрузке страницы
   startAutoPlay();
 }

@@ -1,22 +1,46 @@
 // ==========================================================================
-// СмартОфис — Вебинар 05: Модуль каталога и комнат (catalog.js)
+// СмартОфис — Модуль каталога и комнат (catalog.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
-// Рендеринг карточек комнат в каталоге
-function renderCatalog() {
-  const container = document.getElementById('catalogContainer') || document.getElementById('catalogRooms');
-  if (!container || typeof OFFICE_ROOMS === 'undefined') return;
+// Отрисовка списка комнат в каталоге
+function renderCatalog(roomsList) {
+  const container = document.getElementById('catalogContainer');
+  if (!container) {
+    return;
+  }
 
-  const html = OFFICE_ROOMS.map(function (room) {
-    return `
+  // Если передан отфильтрованный список — используем его, иначе берем полный массив OFFICE_ROOMS
+  let list = OFFICE_ROOMS;
+  if (roomsList) {
+    list = roomsList;
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: #666; padding: 40px;">По вашему запросу ничего не найдено</p>';
+    return;
+  }
+
+  let html = '';
+
+  for (let i = 0; i < list.length; i++) {
+    const room = list[i];
+
+    // Формируем список удобств простым циклом:
+    let equipmentHtml = '';
+    for (let j = 0; j < room.equipment.length; j++) {
+      equipmentHtml += '<li>' + room.equipment[j] + '</li>';
+    }
+
+    html += `
       <div class="room-card">
         <div class="card-img-wrap">
-          <img src="${room.image}" alt="${room.title}" class="card-img" onerror="this.src='../img/no-image.svg'">
+          <img src="${room.image}" alt="${room.title}" class="card-img">
         </div>
         <div class="card-content">
           <h3 class="card-title">${room.title}</h3>
           <ul class="card-equipment">
-            ${room.equipment.map(item => `<li>${item}</li>`).join('')}
+            ${equipmentHtml}
           </ul>
           <div class="card-footer">
             <div class="card-price">${room.pricePerHour} ₽ <span>/ час</span></div>
@@ -28,44 +52,52 @@ function renderCatalog() {
         </div>
       </div>
     `;
-  }).join('');
+  }
 
   container.innerHTML = html;
-  console.log('Отрисовано комнат в каталоге:', OFFICE_ROOMS.length);
 }
 
-// ==========================================================================
-// Отображение детальной информации о комнате (Тема Вебинара 05)
-// ==========================================================================
+// Отображение детальной страницы комнаты (room-details.html)
 function initRoomDetails() {
   const container = document.getElementById('roomDetailsContainer');
-  if (!container || typeof OFFICE_ROOMS === 'undefined') return;
+  if (!container) {
+    return;
+  }
 
-  // [Теория: URLSearchParams] Получаем параметр ?id=... из адресной строки браузера
+  // Извлекаем id комнаты из адреса страницы: room-details.html?id=focus-1
   const params = new URLSearchParams(window.location.search);
-  const roomId = params.get('id') || 'focus-1';
+  let roomId = params.get('id');
+  if (!roomId) {
+    roomId = 'focus-1';
+  }
 
-  // [Логика: метод .find()] Ищем в массиве комнат объект с совпадающим id
-  const room = OFFICE_ROOMS.find(function (item) {
-    return item.id === roomId;
-  }) || OFFICE_ROOMS[0];
+  // Ищем нужную комнату в массиве простым циклом
+  let room = null;
+  for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+    if (OFFICE_ROOMS[i].id === roomId) {
+      room = OFFICE_ROOMS[i];
+      break;
+    }
+  }
 
-  // Формируем аккуратную двухколоночную карточку: слева фото в галерее, справа описание и характеристики
+  // Если комната с таким id не найдена — берем первую по умолчанию
+  if (!room) {
+    room = OFFICE_ROOMS[0];
+  }
+
   container.innerHTML = `
     <div class="room-details-card">
-      <!-- Блок 1: Фотография комнаты в фиксированном контейнере-галерее (50% ширины) -->
       <div class="room-details-gallery">
-        <img src="${room.image}" alt="${room.title}" class="room-details-img" onerror="this.src='../img/room-1.jpg'">
+        <img src="${room.image}" alt="${room.title}" class="room-details-img">
       </div>
-      <!-- Блок 2: Текстовая информация о помещении (50% ширины) -->
       <div class="room-details-info">
         <h1>${room.title}</h1>
         <p class="room-desc">${room.description}</p>
         <p><strong>Вместимость:</strong> ${room.capacity}</p>
         <p><strong>Площадь:</strong> ${room.area}</p>
         <div class="room-price-large">${room.pricePerHour} ₽ / час</div>
-        <!-- Кнопка возврата в общий каталог -->
         <div class="room-details-actions">
+          <a href="booking.html?id=${room.id}" class="btn btn-primary">Забронировать</a>
           <a href="catalog.html" class="btn btn-outline">← Назад в каталог</a>
         </div>
       </div>

@@ -12,7 +12,7 @@ initNavigation();
 initSlider();
 
 // 3. Отрисовка каталога (catalog.js)
-renderCatalog(typeof OFFICE_ROOMS !== 'undefined' ? OFFICE_ROOMS : []);
+renderCatalog();
 
 // 4. Инициализация деталей комнаты (catalog.js)
 initRoomDetails();

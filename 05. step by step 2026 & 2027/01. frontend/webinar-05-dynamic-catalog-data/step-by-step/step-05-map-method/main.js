@@ -1,20 +1,26 @@
-﻿// Шаг 5: Отрисовка каталога через метод .map()
+// Шаг 5: Отрисовка каталога через метод .map()
 // Теория по этой теме подробно описана в файле README.md в этой папке.
 
 const container = document.getElementById('catalogContainer');
 
-if (container && typeof OFFICE_ROOMS !== 'undefined') {
-  // 1. Метод .map() превращает каждый объект комнаты в строку HTML-разметки:
+if (container) {
+  // Метод .map() перебирает каждую комнату и возвращает HTML-карточку:
   const cardsHtml = OFFICE_ROOMS.map(function (room) {
+    // Собираем список удобств через понятный цикл:
+    let equipmentHtml = '';
+    for (let i = 0; i < room.equipment.length; i++) {
+      equipmentHtml += '<li>' + room.equipment[i] + '</li>';
+    }
+
     return `
       <div class="room-card">
         <div class="card-img-wrap">
-          <img src="${room.image}" alt="${room.title}" class="card-img" onerror="this.src='../../site/img/no-image.svg'">
+          <img src="${room.image}" alt="${room.title}" class="card-img">
         </div>
         <div class="card-content">
           <h3 class="card-title">${room.title}</h3>
           <ul class="card-equipment">
-            ${room.equipment.map(item => `<li>${item}</li>`).join('')}
+            ${equipmentHtml}
           </ul>
           <div class="card-footer">
             <div class="card-price">${room.pricePerHour} ₽ <span>/ час</span></div>
@@ -26,9 +32,8 @@ if (container && typeof OFFICE_ROOMS !== 'undefined') {
         </div>
       </div>
     `;
-  }).join(''); // Метод .join('') объединяет массив строк в один единый текст HTML
+  }).join('');
 
-  // 2. Вставляем полученную верстку в контейнер:
   container.innerHTML = cardsHtml;
   console.log('Каталог успешно отрисован! Комнат показано:', OFFICE_ROOMS.length);
 }

@@ -1,34 +1,49 @@
-﻿// Шаг 2: Метод массива .filter()
+// Шаг 2: Фильтрация массива через метод .filter()
 // Теория по этой теме подробно описана в файле README.md в этой папке.
 
 const searchInput = document.getElementById('searchInput');
 const container = document.getElementById('catalogContainer');
 
 function render(list) {
-  if (!container) return;
-  container.innerHTML = list.map(room => `
-    <div class="room-card">
-      <div class="card-img-wrap">
-        <img src="${room.image}" alt="${room.title}" class="card-img" onerror="this.src='../../site/img/no-image.svg'">
-      </div>
-      <div class="card-content">
-        <h3 class="card-title">${room.title}</h3>
-        <ul class="card-equipment">
-          ${(room.equipment || ['Wi-Fi', 'Рабочее место']).map(item => `<li>${item}</li>`).join('')}
-        </ul>
-        <div class="card-footer">
-          <div class="card-price">${room.pricePerHour} ₽ <span>/ час</span></div>
-          <div class="card-btns">
-            <a href="../../site/pages/catalog.html" class="btn btn-outline">Подробнее</a>
-            <a href="../../site/pages/catalog.html" class="btn btn-primary">Забронировать</a>
+  if (!container) {
+    return;
+  }
+
+  let html = '';
+  for (let i = 0; i < list.length; i++) {
+    const room = list[i];
+    let equipmentHtml = '';
+    const equipment = room.equipment || ['Wi-Fi', 'Рабочее место'];
+    for (let j = 0; j < equipment.length; j++) {
+      equipmentHtml += '<li>' + equipment[j] + '</li>';
+    }
+
+    html += `
+      <div class="room-card">
+        <div class="card-img-wrap">
+          <img src="${room.image}" alt="${room.title}" class="card-img">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">${room.title}</h3>
+          <ul class="card-equipment">
+            ${equipmentHtml}
+          </ul>
+          <div class="card-footer">
+            <div class="card-price">${room.pricePerHour} ₽ <span>/ час</span></div>
+            <div class="card-btns">
+              <a href="../../site/pages/catalog.html" class="btn btn-outline">Подробнее</a>
+              <a href="../../site/pages/catalog.html" class="btn btn-primary">Забронировать</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }
+
+  container.innerHTML = html;
 }
 
-if (searchInput && typeof OFFICE_ROOMS !== 'undefined') {
+if (searchInput) {
   render(OFFICE_ROOMS);
 
   searchInput.addEventListener('input', function () {

@@ -1,64 +1,76 @@
 // ==========================================================================
-// СмартОфис — Вебинар 09: Модуль раздела «Мои бронирования» (my-bookings.js)
+// СмартОфис — Модуль раздела «Мои бронирования» (my-bookings.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
 function initMyBookings() {
   const container = document.getElementById('myBookingsList');
-  if (!container) return;
-
-  // [Теория: localStorage] Если в браузере еще нет сохраненных заявок,
-  // загружаем стартовый список MOCK_BOOKINGS из файла data.js для наглядности
-  if (!localStorage.getItem('myBookings') && typeof MOCK_BOOKINGS !== 'undefined') {
-    localStorage.setItem('myBookings', JSON.stringify(MOCK_BOOKINGS));
+  if (!container) {
+    return;
   }
 
-  // Функция отрисовки списка бронирований
-  function renderList() {
-    // Считываем актуальный массив бронирований из localStorage и преобразуем из строки JSON в массив
-    const bookings = JSON.parse(localStorage.getItem('myBookings') || '[]');
+  // Начальные тестовые данные, если в хранилище пусто
+  if (!localStorage.getItem('myBookings')) {
+    const initialList = [
+      { id: '101', roomTitle: 'Мини-офис Focus', date: '2026-11-05', hours: 3, totalPrice: 1350 },
+      { id: '102', roomTitle: 'Конференц-зал Alpha', date: '2026-11-07', hours: 2, totalPrice: 2400 }
+    ];
+    localStorage.setItem('myBookings', JSON.stringify(initialList));
+  }
 
-    // Если список пуст — показываем аккуратную заглушку
+  function renderList() {
+    const saved = localStorage.getItem('myBookings');
+    let bookings = [];
+    if (saved) {
+      bookings = JSON.parse(saved);
+    }
+
     if (bookings.length === 0) {
       container.innerHTML = '<p class="empty-bookings">У вас пока нет активных бронирований.</p>';
       return;
     }
 
-    // [Логика: метод .map()] Преобразуем каждый объект бронирования в HTML-карточку
-    container.innerHTML = bookings.map(function (b) {
-      // Поддерживаем как date, так и createdAt, чтобы поле даты никогда не было пустым или undefined
-      const dateText = b.date || b.createdAt || 'Не указана';
+    let html = '';
+    for (let i = 0; i < bookings.length; i++) {
+      const b = bookings[i];
+      let dateText = b.date;
+      if (!dateText) {
+        dateText = 'Не указана';
+      }
 
-      return `
+      html += `
         <div class="booking-item">
-          <!-- Левая часть карточки: название комнаты, дата, длительность и итоговая сумма -->
           <div class="booking-info">
-            <h3>${b.roomTitle || 'Офисная комната'}</h3>
+            <h3>${b.roomTitle}</h3>
             <p class="booking-meta">Дата: ${dateText} | Длительность: ${b.hours} ч.</p>
             <p class="booking-price">Сумма: ${b.totalPrice} ₽</p>
           </div>
-          <!-- Правая часть: кнопка отмены бронирования с передачей уникального ID -->
           <button class="btn-cancel" onclick="cancelBooking('${b.id}')">Отменить</button>
         </div>
       `;
-    }).join('');
+    }
+
+    container.innerHTML = html;
   }
 
-  // [Логика: метод .filter()] Функция отмены бронирования по ID
   window.cancelBooking = function (id) {
-    let bookings = JSON.parse(localStorage.getItem('myBookings') || '[]');
-    // Оставляем только те бронирования, чей ID не совпадает с удаляемым
-    bookings = bookings.filter(b => String(b.id) !== String(id));
-    // Сохраняем обновленный массив обратно в localStorage
-    localStorage.setItem('myBookings', JSON.stringify(bookings));
-    // Перерисовываем список на экране
-    renderList();
-
-    // [Toast-уведомление] Сообщаем пользователю об успешной отмене
-    if (typeof showToast === 'function') {
-      showToast('Бронирование отменено');
+    const saved = localStorage.getItem('myBookings');
+    let bookings = [];
+    if (saved) {
+      bookings = JSON.parse(saved);
     }
+
+    const updated = [];
+    for (let i = 0; i < bookings.length; i++) {
+      if (bookings[i].id !== id) {
+        updated.push(bookings[i]);
+      }
+    }
+
+    localStorage.setItem('myBookings', JSON.stringify(updated));
+    renderList();
+    alert('Бронирование отменено');
   };
 
-  // Первоначальный запуск отрисовки списка при загрузке страницы
   renderList();
 }

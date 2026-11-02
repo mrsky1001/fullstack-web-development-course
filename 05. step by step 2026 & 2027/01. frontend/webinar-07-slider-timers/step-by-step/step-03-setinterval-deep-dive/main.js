@@ -6,14 +6,21 @@ const dots = document.querySelectorAll('.dot');
 let currentIndex = 0;
 
 function showSlide(index) {
-  // Зацикливаем показ: если дошли до конца, возвращаемся в начало
-  if (index >= slides.length) currentIndex = 0;
-  else if (index < 0) currentIndex = slides.length - 1;
-  else currentIndex = index;
+  if (index >= slides.length) {
+    currentIndex = 0;
+  } else if (index < 0) {
+    currentIndex = slides.length - 1;
+  } else {
+    currentIndex = index;
+  }
 
   // 1. Снимаем класс active со всех слайдов и точек:
-  slides.forEach(slide => slide.classList.remove('active'));
-  dots.forEach(dot => dot.classList.remove('active'));
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove('active');
+  }
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove('active');
+  }
 
   // 2. Активируем нужный слайд и точку:
   slides[currentIndex].classList.add('active');

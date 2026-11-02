@@ -3,7 +3,10 @@
 
 // Браузер передает id комнаты в адресной строке: room-details.html?id=focus-1
 const params = new URLSearchParams(window.location.search);
-const roomId = params.get('id') || 'focus-1';
+let roomId = params.get('id');
+if (!roomId) {
+  roomId = 'focus-1';
+}
 
-console.log('Текущий поисковый запрос (search):', window.location.search);
+console.log('Текущий адресный запрос:', window.location.search);
 console.log('Извлеченный ID выбранной комнаты:', roomId);

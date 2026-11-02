@@ -7,32 +7,30 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const currentPath = window.location.pathname.toLowerCase();
 
-  // 1. При загрузке: автоматически определяем активную страницу по адресу в браузере
-  navLinks.forEach(function (link) {
+  for (let i = 0; i < navLinks.length; i++) {
+    const link = navLinks[i];
     link.classList.remove('active');
 
     const href = link.getAttribute('href');
     if (href) {
-      const pageName = href.split('/').pop().toLowerCase();
-      if (pageName && currentPath.endsWith(pageName)) {
+      const fileName = href.replace('../', '').replace('pages/', '');
+      if (fileName !== '' && currentPath.includes(fileName)) {
         link.classList.add('active');
-      } else if (currentPath.includes('room-details') && pageName.includes('catalog')) {
+      } else if (currentPath.includes('room-details') && fileName.includes('catalog')) {
         link.classList.add('active');
       }
     }
 
-    // 2. При клике: переключаем класс active
     link.addEventListener('click', function () {
-      navLinks.forEach(function (item) {
-        item.classList.remove('active');
-      });
+      for (let j = 0; j < navLinks.length; j++) {
+        navLinks[j].classList.remove('active');
+      }
       link.classList.add('active');
     });
-  });
+  }
 
-  // 3. Если открыта Главная или ни одна ссылка не совпала — подсвечиваем «Главная»
-  const hasActive = document.querySelector('.nav-link.active');
-  if (!hasActive && navLinks.length > 0) {
+  const activeLink = document.querySelector('.nav-link.active');
+  if (!activeLink && navLinks.length > 0) {
     navLinks[0].classList.add('active');
   }
 

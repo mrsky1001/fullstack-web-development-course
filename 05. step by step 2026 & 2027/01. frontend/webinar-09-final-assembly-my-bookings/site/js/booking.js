@@ -1,84 +1,115 @@
 // ==========================================================================
-// СмартОфис — Вебинар 09: Модуль оформления бронирования (booking.js)
+// СмартОфис — Модуль калькулятора бронирования (booking.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
-function initBookingForm() {
+function initBookingCalc() {
   const form = document.getElementById('bookingForm');
-  const hoursInput = document.getElementById('hoursInput') || document.getElementById('bookingHours');
-  const roomSelect = document.getElementById('roomSelect') || document.getElementById('bookingRoomSelect');
-  const totalDisplay = document.getElementById('totalPrice') || document.getElementById('totalPriceDisplay');
+  const roomSelect = document.getElementById('roomSelect');
+  const hoursInput = document.getElementById('hoursInput');
+  const dateInput = document.getElementById('bookingDate');
   const pricePerHourDisplay = document.getElementById('pricePerHour');
+  const totalPriceDisplay = document.getElementById('totalPrice');
 
-  if (!form || typeof OFFICE_ROOMS === 'undefined') return;
+  if (!roomSelect || !hoursInput || !totalPriceDisplay) {
+    return;
+  }
 
-  // Динамически заполняем список комнат в select, если он пуст
-  if (roomSelect && roomSelect.options.length === 0) {
-    OFFICE_ROOMS.forEach(function (room) {
+  // 1. Заполняем выпадающий список <select> всеми комнатами
+  if (roomSelect.options.length === 0) {
+    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+      const room = OFFICE_ROOMS[i];
       const opt = document.createElement('option');
       opt.value = room.id;
-      opt.textContent = `${room.title} (${room.pricePerHour} ₽/час)`;
+      opt.textContent = room.title + ' (' + room.pricePerHour + ' ₽/час)';
       roomSelect.appendChild(opt);
-    });
-
-    const urlId = new URLSearchParams(window.location.search).get('id');
-    if (urlId) roomSelect.value = urlId;
-  }
-
-  function updateTotal() {
-    if (!hoursInput || !totalDisplay) return;
-    const hours = parseInt(hoursInput.value) || 0;
-    const selectedId = roomSelect ? roomSelect.value : (new URLSearchParams(window.location.search).get('id') || 'focus-1');
-    const room = OFFICE_ROOMS.find(r => r.id === selectedId) || OFFICE_ROOMS[0];
-
-    if (pricePerHourDisplay && room) {
-      pricePerHourDisplay.textContent = `${room.pricePerHour} ₽`;
     }
 
-    totalDisplay.textContent = (hours * (room ? room.pricePerHour : 0)) + ' ₽';
+    // Если в адресе передан параметр ?id=..., выбираем эту комнату в списке
+    const params = new URLSearchParams(window.location.search);
+    const urlId = params.get('id');
+    if (urlId) {
+      roomSelect.value = urlId;
+    }
   }
 
-  if (hoursInput) hoursInput.addEventListener('input', updateTotal);
-  if (roomSelect) roomSelect.addEventListener('change', updateTotal);
-  updateTotal();
+  // 2. Функция расчета общей стоимости
+  function calculateTotal() {
+    const hours = parseInt(hoursInput.value, 10) || 0;
+    const selectedId = roomSelect.value;
 
-  // Обработка отправки формы бронирования (Вебинар 09)
-  form.addEventListener('submit', function (event) {
-    // Отменяем стандартную перезагрузку страницы браузером
-    event.preventDefault();
-
-    // Определяем выбранную комнату и количество часов
-    const selectedId = roomSelect ? roomSelect.value : (new URLSearchParams(window.location.search).get('id') || 'focus-1');
-    const room = OFFICE_ROOMS.find(r => r.id === selectedId) || OFFICE_ROOMS[0];
-    const hours = parseInt(hoursInput.value) || 1;
-
-    // Считываем выбранную дату или берем текущую
-    const dateInput = document.getElementById('bookingDate') || document.getElementById('date');
-    const bookingDate = (dateInput && dateInput.value) ? dateInput.value : new Date().toLocaleDateString('ru-RU');
-
-    // [Теория: создание объекта] Формируем новую запись бронирования
-    const newBooking = {
-      id: 'book-' + Date.now(), // Уникальный ID на основе текущего времени в миллисекундах
-      roomId: room.id,
-      roomTitle: room.title,
-      hours: hours,
-      totalPrice: hours * room.pricePerHour,
-      date: bookingDate,
-      createdAt: bookingDate
-    };
-
-    // [Теория: localStorage] Получаем массив существующих заявок, добавляем новую и сохраняем
-    const bookings = JSON.parse(localStorage.getItem('myBookings') || '[]');
-    bookings.push(newBooking);
-    localStorage.setItem('myBookings', JSON.stringify(bookings));
-
-    // [Toast-уведомление] Показываем красивое всплывающее окно сверху справа
-    if (typeof showToast === 'function') {
-      showToast('Бронирование оформлено! Переходим в раздел «Мои бронирования».');
+    // Ищем выбранную комнату простым циклом
+    let selectedRoom = null;
+    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+      if (OFFICE_ROOMS[i].id === selectedId) {
+        selectedRoom = OFFICE_ROOMS[i];
+        break;
+      }
     }
 
-    // Через 1.2 секунды (после показа уведомления) перенаправляем на страницу «Мои бронирования»
-    setTimeout(function () {
+    if (selectedRoom) {
+      if (pricePerHourDisplay) {
+        pricePerHourDisplay.textContent = selectedRoom.pricePerHour + ' ₽';
+      }
+      const total = hours * selectedRoom.pricePerHour;
+      totalPriceDisplay.textContent = total + ' ₽';
+    }
+  }
+
+  // Пересчитываем стоимость при изменении часов или выборе другой комнаты
+  hoursInput.addEventListener('input', calculateTotal);
+  roomSelect.addEventListener('change', calculateTotal);
+
+  // Считаем сразу при открытии страницы
+  calculateTotal();
+
+  // 3. Отправка формы бронирования
+  if (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const hours = parseInt(hoursInput.value, 10) || 1;
+      const selectedId = roomSelect.value;
+
+      let selectedRoom = null;
+      for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+        if (OFFICE_ROOMS[i].id === selectedId) {
+          selectedRoom = OFFICE_ROOMS[i];
+          break;
+        }
+      }
+
+      let roomTitle = 'Офисная комната';
+      let price = 0;
+      if (selectedRoom) {
+        roomTitle = selectedRoom.title;
+        price = selectedRoom.pricePerHour * hours;
+      }
+
+      let bookingDate = '';
+      if (dateInput) {
+        bookingDate = dateInput.value;
+      }
+
+      // Сохраняем бронирование в localStorage
+      const newBooking = {
+        id: String(Date.now()),
+        roomTitle: roomTitle,
+        date: bookingDate,
+        hours: hours,
+        totalPrice: price
+      };
+
+      const saved = localStorage.getItem('myBookings');
+      let bookings = [];
+      if (saved) {
+        bookings = JSON.parse(saved);
+      }
+      bookings.push(newBooking);
+      localStorage.setItem('myBookings', JSON.stringify(bookings));
+
+      alert('Бронирование успешно создано! Номер заявки: #' + newBooking.id);
       window.location.href = 'my-bookings.html';
-    }, 1200);
-  });
+    });
+  }
 }

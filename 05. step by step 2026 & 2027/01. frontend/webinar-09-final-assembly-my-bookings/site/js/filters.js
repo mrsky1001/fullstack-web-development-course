@@ -1,5 +1,6 @@
 // ==========================================================================
-// СмартОфис — Вебинар 09: Модуль живого поиска и фильтрации (filters.js)
+// СмартОфис — Модуль поиска и фильтрации комнат (filters.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
 function initFilters() {
@@ -8,30 +9,51 @@ function initFilters() {
   const sortAscBtn = document.getElementById('sortAsc');
   const sortDescBtn = document.getElementById('sortDesc');
 
-  if (!searchInput && !sortSelect && !sortAscBtn && !sortDescBtn) return;
+  if (!searchInput && !sortSelect && !sortAscBtn && !sortDescBtn) {
+    return;
+  }
 
   let currentSort = 'default';
 
   function applyFilters() {
-    let result = [...OFFICE_ROOMS];
-
-    // Поиск по названию
-    if (searchInput && searchInput.value.trim()) {
-      const q = searchInput.value.trim().toLowerCase();
-      result = result.filter(r => r.title.toLowerCase().includes(q));
+    // Делаем копию массива комнат простым циклом
+    let result = [];
+    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+      result.push(OFFICE_ROOMS[i]);
     }
 
-    // Сортировка по цене
+    // 1. Поиск по названию
+    if (searchInput) {
+      const query = searchInput.value.trim().toLowerCase();
+      if (query !== '') {
+        const filtered = [];
+        for (let i = 0; i < result.length; i++) {
+          if (result[i].title.toLowerCase().includes(query)) {
+            filtered.push(result[i]);
+          }
+        }
+        result = filtered;
+      }
+    }
+
+    // 2. Сортировка по цене
     if (currentSort === 'price-asc') {
-      result.sort((a, b) => a.pricePerHour - b.pricePerHour);
+      result.sort(function (a, b) {
+        return a.pricePerHour - b.pricePerHour;
+      });
     } else if (currentSort === 'price-desc') {
-      result.sort((a, b) => b.pricePerHour - a.pricePerHour);
+      result.sort(function (a, b) {
+        return b.pricePerHour - a.pricePerHour;
+      });
     }
 
+    // Отрисовываем отфильтрованный список
     renderCatalog(result);
   }
 
-  if (searchInput) searchInput.addEventListener('input', applyFilters);
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
 
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
@@ -43,7 +65,9 @@ function initFilters() {
   if (sortAscBtn) {
     sortAscBtn.addEventListener('click', function () {
       currentSort = 'price-asc';
-      if (sortSelect) sortSelect.value = 'price-asc';
+      if (sortSelect) {
+        sortSelect.value = 'price-asc';
+      }
       applyFilters();
     });
   }
@@ -51,7 +75,9 @@ function initFilters() {
   if (sortDescBtn) {
     sortDescBtn.addEventListener('click', function () {
       currentSort = 'price-desc';
-      if (sortSelect) sortSelect.value = 'price-desc';
+      if (sortSelect) {
+        sortSelect.value = 'price-desc';
+      }
       applyFilters();
     });
   }

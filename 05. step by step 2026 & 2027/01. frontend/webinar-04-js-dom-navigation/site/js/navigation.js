@@ -1,51 +1,53 @@
 // ==========================================================================
-// СмартОфис — Вебинар 04: Модуль навигации (navigation.js)
-// Подробная учебная версия с комментариями к каждой строке для 1 курса
+// СмартОфис — Модуль навигации (navigation.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
-// Функция для настройки интерактивной навигации
 function initNavigation() {
-  // Находим все ссылки с классом nav-link в шапке сайта
   const navLinks = document.querySelectorAll('.nav-link');
-  // Получаем путь текущей страницы из адресной строки браузера (например, "catalog.html")
   const currentPath = window.location.pathname.toLowerCase();
 
-  // Перебираем каждую найденную ссылку методом forEach
-  navLinks.forEach(function (link) {
-    // Шаг А. Сначала удаляем класс active у всех ссылок
+  for (let i = 0; i < navLinks.length; i++) {
+    const link = navLinks[i];
     link.classList.remove('active');
 
-    // Шаг Б. Узнаём имя страницы, на которую ведёт эта ссылка
     const href = link.getAttribute('href');
     if (href) {
-      // Берём только имя файла (например, "catalog.html")
-      const pageName = href.split('/').pop().toLowerCase();
+      // Очищаем путь, оставляя только имя страницы, например 'catalog.html'
+      const fileName = href.replace('../', '').replace('pages/', '');
 
-      // Если открытая страница заканчивается этим именем — подсвечиваем ссылку
-      if (pageName && currentPath.endsWith(pageName)) {
+      if (fileName !== '' && currentPath.includes(fileName)) {
         link.classList.add('active');
-      } else if (currentPath.includes('room-details') && pageName.includes('catalog')) {
-        // Если мы на странице детального просмотра комнаты — подсвечиваем Каталог
+      } else if (currentPath.includes('room-details') && fileName.includes('catalog')) {
         link.classList.add('active');
       }
     }
 
-    // Шаг В. На каждую ссылку «вешаем» слушатель события клика
     link.addEventListener('click', function () {
-      // Снимаем класс active у всех кнопок
-      navLinks.forEach(function (item) {
-        item.classList.remove('active');
-      });
-
-      // Добавляем класс active той ссылке, по которой только что кликнули
+      for (let j = 0; j < navLinks.length; j++) {
+        navLinks[j].classList.remove('active');
+      }
       link.classList.add('active');
-      console.log('Выбран пункт меню:', link.textContent.trim());
     });
-  });
+  }
 
-  // Шаг Г. Если мы на главной странице (или ни одна ссылка не совпала) — подсвечиваем первую ссылку
-  const hasActive = document.querySelector('.nav-link.active');
-  if (!hasActive && navLinks.length > 0) {
+  // Если открыта Главная страница или ни одна ссылка не совпала
+  const activeLink = document.querySelector('.nav-link.active');
+  if (!activeLink && navLinks.length > 0) {
     navLinks[0].classList.add('active');
+  }
+
+  // Если пользователь вошел — выводим его имя на кнопке в шапке
+  const userJson = localStorage.getItem('currentUser');
+  if (userJson) {
+    const user = JSON.parse(userJson);
+    const authBtn = document.getElementById('authNavBtn') || document.querySelector('.nav-btn');
+    if (authBtn) {
+      if (user.name) {
+        authBtn.textContent = user.name;
+      } else if (user.login) {
+        authBtn.textContent = user.login;
+      }
+    }
   }
 }

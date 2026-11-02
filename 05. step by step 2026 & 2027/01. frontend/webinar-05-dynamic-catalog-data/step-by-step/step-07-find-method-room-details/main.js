@@ -3,14 +3,21 @@
 
 const container = document.getElementById('roomDetailsContainer');
 
-if (container && typeof OFFICE_ROOMS !== 'undefined') {
+if (container) {
   const params = new URLSearchParams(window.location.search);
-  const roomId = params.get('id') || 'focus-1';
+  let roomId = params.get('id');
+  if (!roomId) {
+    roomId = 'focus-1';
+  }
 
-  // Метод .find() находит в массиве первый элемент, подходящий под условие:
-  const room = OFFICE_ROOMS.find(function (item) {
-    return item.id === roomId;
-  });
+  // Находим комнату в массиве объектов:
+  let room = null;
+  for (let i = 0; i < OFFICE_ROOMS.length; i++) {
+    if (OFFICE_ROOMS[i].id === roomId) {
+      room = OFFICE_ROOMS[i];
+      break;
+    }
+  }
 
   if (!room) {
     container.innerHTML = `

@@ -1,57 +1,143 @@
 // ==========================================================================
-// СмартОфис — Вебинар 09: Модуль авторизации (auth.js)
+// СмартОфис — Модуль валидации форм и авторизации (auth.js)
+// Простой и понятный код для школьников
 // ==========================================================================
 
-// Инициализация обработки форм входа и регистрации (Вебинар 09)
-function initAuthForms() {
-  const regForm = document.getElementById('registerForm');
-  const loginForm = document.getElementById('loginForm');
-
-  // 1. Форма регистрации
-  if (regForm) {
-    regForm.addEventListener('submit', function (e) {
-      // Отменяем отправку формы на сервер
-      e.preventDefault();
-      const login = (document.getElementById('login') || document.getElementById('regName')).value.trim();
-      const email = (document.getElementById('email') || document.getElementById('regEmail')).value.trim();
-
-      if (login || email) {
-        // [Теория: localStorage] Сохраняем вошедшего пользователя
-        localStorage.setItem('currentUser', JSON.stringify({ login: login, email: email }));
-
-        // [Toast-уведомление] Показываем сообщение об успешной регистрации
-        if (typeof showToast === 'function') {
-          showToast('Регистрация успешна! Добро пожаловать, ' + (login || 'пользователь'));
-        }
-
-        // Плавный переход на главную страницу через 1.2 секунды
-        setTimeout(function () {
-          window.location.href = '../index.html';
-        }, 1200);
-      }
-    });
+// 1. Форма регистрации (register.html)
+function initRegisterForm() {
+  const form = document.getElementById('registerForm');
+  if (!form) {
+    return;
   }
 
-  // 2. Форма авторизации (Вход)
-  if (loginForm) {
-    loginForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const login = (document.getElementById('login') || document.getElementById('loginEmail')).value.trim();
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-      if (login) {
-        // [Теория: localStorage] Сохраняем сессию пользователя
-        localStorage.setItem('currentUser', JSON.stringify({ login: login }));
+    const loginInput = document.getElementById('login');
+    const passwordInput = document.getElementById('password');
+    const confirmInput = document.getElementById('confirmPassword');
+    const nameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
 
-        // [Toast-уведомление] Сообщаем об успешном входе
-        if (typeof showToast === 'function') {
-          showToast('Вход выполнен успешно!');
-        }
+    // Снимаем красную подсветку ошибок перед проверкой
+    if (loginInput) {
+      loginInput.classList.remove('is-invalid');
+    }
+    if (passwordInput) {
+      passwordInput.classList.remove('is-invalid');
+    }
+    if (confirmInput) {
+      confirmInput.classList.remove('is-invalid');
+    }
+    if (nameInput) {
+      nameInput.classList.remove('is-invalid');
+    }
+    if (emailInput) {
+      emailInput.classList.remove('is-invalid');
+    }
+    if (phoneInput) {
+      phoneInput.classList.remove('is-invalid');
+    }
 
-        // Плавный переход на главную страницу
-        setTimeout(function () {
-          window.location.href = '../index.html';
-        }, 1200);
+    let isValid = true;
+
+    // Проверяем каждое поле: если пустое — подсвечиваем красным
+    if (loginInput && loginInput.value.trim() === '') {
+      loginInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (passwordInput && passwordInput.value.trim() === '') {
+      passwordInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (confirmInput && confirmInput.value.trim() === '') {
+      confirmInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (nameInput && nameInput.value.trim() === '') {
+      nameInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (emailInput && emailInput.value.trim() === '') {
+      emailInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (phoneInput && phoneInput.value.trim() === '') {
+      phoneInput.classList.add('is-invalid');
+      isValid = false;
+    }
+
+    // Проверяем совпадение паролей
+    if (passwordInput && confirmInput) {
+      if (passwordInput.value !== confirmInput.value) {
+        confirmInput.classList.add('is-invalid');
+        isValid = false;
       }
-    });
+    }
+
+    // Если все поля заполнены верно — сохраняем пользователя
+    if (isValid) {
+      const user = {
+        login: loginInput.value.trim(),
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim()
+      };
+
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      alert('Регистрация прошла успешно! Добро пожаловать, ' + user.name);
+
+      window.location.href = '../index.html';
+    }
+  });
+}
+
+// 2. Форма входа (login.html)
+function initLoginForm() {
+  const form = document.getElementById('loginForm');
+  if (!form) {
+    return;
   }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const loginInput = document.getElementById('login');
+    const passwordInput = document.getElementById('password');
+    const alertBox = document.getElementById('loginAlert');
+
+    if (loginInput) {
+      loginInput.classList.remove('is-invalid');
+    }
+    if (passwordInput) {
+      passwordInput.classList.remove('is-invalid');
+    }
+
+    let isValid = true;
+
+    if (loginInput && loginInput.value.trim() === '') {
+      loginInput.classList.add('is-invalid');
+      isValid = false;
+    }
+    if (passwordInput && passwordInput.value.trim() === '') {
+      passwordInput.classList.add('is-invalid');
+      isValid = false;
+    }
+
+    if (isValid) {
+      const user = {
+        login: loginInput.value.trim()
+      };
+
+      localStorage.setItem('currentUser', JSON.stringify(user));
+
+      if (alertBox) {
+        alertBox.textContent = 'Вход выполнен успешно!';
+        alertBox.style.color = '#10b981';
+      }
+
+      alert('Вход выполнен успешно!');
+      window.location.href = '../index.html';
+    }
+  });
 }
