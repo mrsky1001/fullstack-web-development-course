@@ -17,7 +17,7 @@ function renderCatalog(roomsList) {
   }
 
   if (list.length === 0) {
-    container.innerHTML = '<p style="grid-column: 1 / -1; text-align: center; color: #666; padding: 40px;">По вашему запросу ничего не найдено</p>';
+    container.innerHTML = '<p class="empty-message">По вашему запросу ничего не найдено</p>';
     return;
   }
 

@@ -10,7 +10,8 @@ if (registerForm) {
     const emailInput = document.getElementById('email');
     const cleanEmail = emailInput.value.trim();
 
-    if (!cleanEmail.includes('@')) {
+    const hasAtSymbol = cleanEmail.includes('@');
+    if (!hasAtSymbol) {
       emailInput.classList.add('is-invalid');
       console.log('Ошибка: email должен содержать знак @. Добавлен класс is-invalid.');
     } else {

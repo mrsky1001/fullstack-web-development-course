@@ -764,3 +764,77 @@ body {
   pointer-events: auto;
 }
 
+
+
+/* ==========================================================================
+   УТИЛИТАРНЫЕ КЛАССЫ ДЛЯ ИСКЛЮЧЕНИЯ INLINE-СТИЛЕЙ
+   ========================================================================== */
+.btn-block {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.footer-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.calc-note {
+  font-size: 12px;
+  color: #666666;
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666666;
+  padding: 40px;
+}
+
+.empty-bookings {
+  color: #94a3b8;
+  text-align: center;
+  padding: 30px;
+}
+
+.btn-filter-sort {
+  width: auto;
+  padding: 6px 12px;
+  background: #ffffff;
+  color: #222222;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.placeholder-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.placeholder-box {
+  text-align: center;
+}
+
+.placeholder-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.placeholder-text {
+  font-size: 18px;
+  color: #555555;
+  max-width: 620px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+.placeholder-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
