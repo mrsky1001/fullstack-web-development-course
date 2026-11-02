@@ -7,8 +7,7 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-link');
   const currentPath = window.location.pathname.toLowerCase();
 
-  for (let i = 0; i < navLinks.length; i++) {
-    const link = navLinks[i];
+  navLinks.forEach(function (link) {
     link.classList.remove('active');
 
     const href = link.getAttribute('href');
@@ -31,12 +30,12 @@ function initNavigation() {
     }
 
     link.addEventListener('click', function () {
-      for (let j = 0; j < navLinks.length; j++) {
-        navLinks[j].classList.remove('active');
-      }
+      navLinks.forEach(function (item) {
+        item.classList.remove('active');
+      });
       link.classList.add('active');
     });
-  }
+  });
 
   // Если открыта Главная страница или ни одна ссылка не совпала
   const activeLink = document.querySelector('.nav-link.active');

@@ -23,14 +23,12 @@ function renderCatalog(roomsList) {
 
   let html = '';
 
-  for (let i = 0; i < list.length; i++) {
-    const room = list[i];
-
-    // Формируем список удобств простым циклом:
+  list.forEach(function (room) {
+    // Формируем список удобств через forEach:
     let equipmentHtml = '';
-    for (let j = 0; j < room.equipment.length; j++) {
-      equipmentHtml += '<li>' + room.equipment[j] + '</li>';
-    }
+    room.equipment.forEach(function (item) {
+      equipmentHtml += '<li>' + item + '</li>';
+    });
 
     html += `
       <div class="room-card">
@@ -52,7 +50,7 @@ function renderCatalog(roomsList) {
         </div>
       </div>
     `;
-  }
+  });
 
   container.innerHTML = html;
 }
@@ -71,14 +69,13 @@ function initRoomDetails() {
     roomId = 'focus-1';
   }
 
-  // Ищем нужную комнату в массиве простым циклом
+  // Ищем нужную комнату в массиве через forEach
   let room = null;
-  for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-    if (OFFICE_ROOMS[i].id === roomId) {
-      room = OFFICE_ROOMS[i];
-      break;
+  OFFICE_ROOMS.forEach(function (item) {
+    if (item.id === roomId) {
+      room = item;
     }
-  }
+  });
 
   // Если комната с таким id не найдена — берем первую по умолчанию
   if (!room) {

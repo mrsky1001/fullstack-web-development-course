@@ -25,23 +25,23 @@ function initSlider() {
       currentSlide = index;
     }
 
-    // Переключаем активный класс у слайдов
-    for (let i = 0; i < slides.length; i++) {
+    // Переключаем активный класс у слайдов через forEach
+    slides.forEach(function (slide, i) {
       if (i === currentSlide) {
-        slides[i].classList.add('active');
+        slide.classList.add('active');
       } else {
-        slides[i].classList.remove('active');
+        slide.classList.remove('active');
       }
-    }
+    });
 
-    // Переключаем активный класс у точек
-    for (let i = 0; i < dots.length; i++) {
+    // Переключаем активный класс у точек через forEach
+    dots.forEach(function (dot, i) {
       if (i === currentSlide) {
-        dots[i].classList.add('active');
+        dot.classList.add('active');
       } else {
-        dots[i].classList.remove('active');
+        dot.classList.remove('active');
       }
-    }
+    });
   }
 
   function nextSlide() {
@@ -77,12 +77,12 @@ function initSlider() {
     });
   }
 
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].addEventListener('click', function () {
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () {
       showSlide(i);
       startAutoPlay();
     });
-  }
+  });
 
   startAutoPlay();
 }

@@ -16,22 +16,24 @@ function initFilters() {
   let currentSort = 'default';
 
   function applyFilters() {
-    // Делаем копию массива комнат простым циклом
+    // Делаем копию массива комнат через forEach
     let result = [];
-    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-      result.push(OFFICE_ROOMS[i]);
-    }
+    OFFICE_ROOMS.forEach(function (room) {
+      result.push(room);
+    });
 
     // 1. Поиск по названию
     if (searchInput) {
       const query = searchInput.value.trim().toLowerCase();
       if (query !== '') {
         const filtered = [];
-        for (let i = 0; i < result.length; i++) {
-          if (result[i].title.toLowerCase().includes(query)) {
-            filtered.push(result[i]);
+        result.forEach(function (room) {
+          const roomTitle = room.title.toLowerCase();
+          const isMatched = roomTitle.includes(query);
+          if (isMatched) {
+            filtered.push(room);
           }
-        }
+        });
         result = filtered;
       }
     }

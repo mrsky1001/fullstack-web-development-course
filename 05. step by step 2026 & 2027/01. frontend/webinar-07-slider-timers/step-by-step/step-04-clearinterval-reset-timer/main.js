@@ -16,12 +16,12 @@ function showSlide(index) {
     currentIndex = index;
   }
 
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].classList.remove('active');
-  }
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].classList.remove('active');
-  }
+  slides.forEach(function (slide) {
+    slide.classList.remove('active');
+  });
+  dots.forEach(function (dot) {
+    dot.classList.remove('active');
+  });
 
   slides[currentIndex].classList.add('active');
   if (dots[currentIndex]) {
@@ -41,8 +41,8 @@ if (prevBtn) {
   });
 }
 
-for (let i = 0; i < dots.length; i++) {
-  dots[i].addEventListener('click', function () {
-    showSlide(i);
+dots.forEach(function (dot, index) {
+  dot.addEventListener('click', function () {
+    showSlide(index);
   });
-}
+});

@@ -11,8 +11,7 @@ function render(list) {
   }
 
   let html = '';
-  for (let i = 0; i < list.length; i++) {
-    const room = list[i];
+  list.forEach(function (room) {
     html += `
       <div class="room-card">
         <div class="card-img-wrap">
@@ -26,7 +25,7 @@ function render(list) {
         </div>
       </div>
     `;
-  }
+  });
   container.innerHTML = html;
 }
 

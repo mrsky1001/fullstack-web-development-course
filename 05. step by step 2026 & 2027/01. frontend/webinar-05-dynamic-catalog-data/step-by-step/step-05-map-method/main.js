@@ -6,11 +6,11 @@ const container = document.getElementById('catalogContainer');
 if (container) {
   // Метод .map() перебирает каждую комнату и возвращает HTML-карточку:
   const cardsHtml = OFFICE_ROOMS.map(function (room) {
-    // Собираем список удобств через понятный цикл:
+    // Собираем список удобств через forEach:
     let equipmentHtml = '';
-    for (let i = 0; i < room.equipment.length; i++) {
-      equipmentHtml += '<li>' + room.equipment[i] + '</li>';
-    }
+    room.equipment.forEach(function (item) {
+      equipmentHtml += '<li>' + item + '</li>';
+    });
 
     return `
       <div class="room-card">

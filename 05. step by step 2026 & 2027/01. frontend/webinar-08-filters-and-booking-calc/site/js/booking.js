@@ -15,15 +15,14 @@ function initBookingCalc() {
     return;
   }
 
-  // 1. Заполняем выпадающий список <select> всеми комнатами
+  // 1. Заполняем выпадающий список <select> всеми комнатами через forEach
   if (roomSelect.options.length === 0) {
-    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-      const room = OFFICE_ROOMS[i];
+    OFFICE_ROOMS.forEach(function (room) {
       const opt = document.createElement('option');
       opt.value = room.id;
       opt.textContent = room.title + ' (' + room.pricePerHour + ' ₽/час)';
       roomSelect.appendChild(opt);
-    }
+    });
 
     // Если в адресе передан параметр ?id=..., выбираем эту комнату в списке
     const params = new URLSearchParams(window.location.search);
@@ -38,14 +37,13 @@ function initBookingCalc() {
     const hours = parseInt(hoursInput.value, 10) || 0;
     const selectedId = roomSelect.value;
 
-    // Ищем выбранную комнату простым циклом
+    // Ищем выбранную комнату через forEach
     let selectedRoom = null;
-    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-      if (OFFICE_ROOMS[i].id === selectedId) {
-        selectedRoom = OFFICE_ROOMS[i];
-        break;
+    OFFICE_ROOMS.forEach(function (room) {
+      if (room.id === selectedId) {
+        selectedRoom = room;
       }
-    }
+    });
 
     if (selectedRoom) {
       if (pricePerHourDisplay) {
@@ -72,12 +70,11 @@ function initBookingCalc() {
       const selectedId = roomSelect.value;
 
       let selectedRoom = null;
-      for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-        if (OFFICE_ROOMS[i].id === selectedId) {
-          selectedRoom = OFFICE_ROOMS[i];
-          break;
+      OFFICE_ROOMS.forEach(function (room) {
+        if (room.id === selectedId) {
+          selectedRoom = room;
         }
-      }
+      });
 
       let roomTitle = 'Офисная комната';
       let price = 0;

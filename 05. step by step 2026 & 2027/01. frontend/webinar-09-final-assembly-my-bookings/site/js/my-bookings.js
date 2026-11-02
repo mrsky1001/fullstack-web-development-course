@@ -31,8 +31,7 @@ function initMyBookings() {
     }
 
     let html = '';
-    for (let i = 0; i < bookings.length; i++) {
-      const b = bookings[i];
+    bookings.forEach(function (b) {
       let dateText = b.date;
       if (!dateText) {
         dateText = 'Не указана';
@@ -48,7 +47,7 @@ function initMyBookings() {
           <button class="btn-cancel" onclick="cancelBooking('${b.id}')">Отменить</button>
         </div>
       `;
-    }
+    });
 
     container.innerHTML = html;
   }
@@ -61,11 +60,11 @@ function initMyBookings() {
     }
 
     const updated = [];
-    for (let i = 0; i < bookings.length; i++) {
-      if (bookings[i].id !== id) {
-        updated.push(bookings[i]);
+    bookings.forEach(function (item) {
+      if (item.id !== id) {
+        updated.push(item);
       }
-    }
+    });
 
     localStorage.setItem('myBookings', JSON.stringify(updated));
     renderList();

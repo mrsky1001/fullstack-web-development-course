@@ -3,11 +3,11 @@
 
 const room = OFFICE_ROOMS[0];
 
-// Создаем список удобств простым циклом:
+// Создаем список удобств через forEach:
 let equipmentHtml = '';
-for (let i = 0; i < room.equipment.length; i++) {
-  equipmentHtml += '<li>' + room.equipment[i] + '</li>';
-}
+room.equipment.forEach(function (item) {
+  equipmentHtml += '<li>' + item + '</li>';
+});
 
 // Создаем HTML-карточку комнаты с помощью обратных кавычек `:
 const cardHTML = `

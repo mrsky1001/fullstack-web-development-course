@@ -10,13 +10,12 @@ function render(list) {
   }
 
   let html = '';
-  for (let i = 0; i < list.length; i++) {
-    const room = list[i];
+  list.forEach(function (room) {
     let equipmentHtml = '';
     const equipment = room.equipment || ['Wi-Fi', 'Рабочее место'];
-    for (let j = 0; j < equipment.length; j++) {
-      equipmentHtml += '<li>' + equipment[j] + '</li>';
-    }
+    equipment.forEach(function (item) {
+      equipmentHtml += '<li>' + item + '</li>';
+    });
 
     html += `
       <div class="room-card">
@@ -38,7 +37,7 @@ function render(list) {
         </div>
       </div>
     `;
-  }
+  });
 
   container.innerHTML = html;
 }
@@ -51,7 +50,9 @@ if (searchInput) {
 
     // Метод .filter() оставляет только те комнаты, в названии которых есть введенный текст:
     const filtered = OFFICE_ROOMS.filter(function (room) {
-      return room.title.toLowerCase().includes(query);
+      const roomTitle = room.title.toLowerCase();
+      const isMatched = roomTitle.includes(query);
+      return isMatched;
     });
 
     render(filtered);

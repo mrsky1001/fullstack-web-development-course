@@ -1,7 +1,7 @@
-// Шаг 6: Финальная сборка модуля слайдера initSlider
-// Теория по этой теме подробно описана в файле README.md в этой папке.
-
-initSlider();
+// ==========================================================================
+// СмартОфис — Модуль интерактивного слайдера (slider.js)
+// Простой и понятный код для школьников
+// ==========================================================================
 
 function initSlider() {
   const slides = document.querySelectorAll('.slide');
@@ -13,45 +13,51 @@ function initSlider() {
     return;
   }
 
-  let currentIndex = 0;
+  let currentSlide = 0;
   let timerId = null;
 
   function showSlide(index) {
     if (index >= slides.length) {
-      currentIndex = 0;
+      currentSlide = 0;
     } else if (index < 0) {
-      currentIndex = slides.length - 1;
+      currentSlide = slides.length - 1;
     } else {
-      currentIndex = index;
+      currentSlide = index;
     }
 
-    for (let i = 0; i < slides.length; i++) {
-      slides[i].classList.remove('active');
-    }
-    for (let i = 0; i < dots.length; i++) {
-      dots[i].classList.remove('active');
-    }
+    // Переключаем активный класс у слайдов через forEach
+    slides.forEach(function (slide, i) {
+      if (i === currentSlide) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
 
-    slides[currentIndex].classList.add('active');
-    if (dots[currentIndex]) {
-      dots[currentIndex].classList.add('active');
-    }
+    // Переключаем активный класс у точек через forEach
+    dots.forEach(function (dot, i) {
+      if (i === currentSlide) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
   }
 
   function nextSlide() {
-    showSlide(currentIndex + 1);
+    showSlide(currentSlide + 1);
   }
 
   function prevSlide() {
-    showSlide(currentIndex - 1);
+    showSlide(currentSlide - 1);
   }
 
-  function startAutoplay() {
-    stopAutoplay();
+  function startAutoPlay() {
+    stopAutoPlay();
     timerId = setInterval(nextSlide, 3000);
   }
 
-  function stopAutoplay() {
+  function stopAutoPlay() {
     if (timerId) {
       clearInterval(timerId);
     }
@@ -60,24 +66,23 @@ function initSlider() {
   if (nextBtn) {
     nextBtn.addEventListener('click', function () {
       nextSlide();
-      startAutoplay();
+      startAutoPlay();
     });
   }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', function () {
       prevSlide();
-      startAutoplay();
+      startAutoPlay();
     });
   }
 
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].addEventListener('click', function () {
+  dots.forEach(function (dot, i) {
+    dot.addEventListener('click', function () {
       showSlide(i);
-      startAutoplay();
+      startAutoPlay();
     });
-  }
+  });
 
-  startAutoplay();
-  console.log('Слайдер СмартОфис успешно запущен.');
+  startAutoPlay();
 }

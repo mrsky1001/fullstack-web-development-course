@@ -7,12 +7,11 @@ const pricePerHourEl = document.getElementById('pricePerHour');
 const totalPriceEl = document.getElementById('totalPrice');
 
 if (roomSelect && hoursInput) {
-  // Заполняем выпадающий список комнатами простым циклом:
+  // Заполняем выпадающий список комнатами через forEach:
   let optionsHtml = '';
-  for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-    const room = OFFICE_ROOMS[i];
+  OFFICE_ROOMS.forEach(function (room) {
     optionsHtml += '<option value="' + room.id + '">' + room.title + ' — ' + room.pricePerHour + ' ₽/час</option>';
-  }
+  });
   roomSelect.innerHTML = optionsHtml;
 
   function calculate() {
@@ -20,12 +19,11 @@ if (roomSelect && hoursInput) {
     const selectedId = roomSelect.value;
 
     let selectedRoom = null;
-    for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-      if (OFFICE_ROOMS[i].id === selectedId) {
-        selectedRoom = OFFICE_ROOMS[i];
-        break;
+    OFFICE_ROOMS.forEach(function (room) {
+      if (room.id === selectedId) {
+        selectedRoom = room;
       }
-    }
+    });
 
     if (!selectedRoom) {
       selectedRoom = OFFICE_ROOMS[0];

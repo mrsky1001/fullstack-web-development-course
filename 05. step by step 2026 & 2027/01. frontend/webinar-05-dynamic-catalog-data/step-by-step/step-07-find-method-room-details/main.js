@@ -1,4 +1,4 @@
-// Шаг 7: Поиск комнаты через .find() и вывод карточки
+// Шаг 7: Поиск комнаты через forEach и вывод карточки
 // Теория по этой теме подробно описана в файле README.md в этой папке.
 
 const container = document.getElementById('roomDetailsContainer');
@@ -10,14 +10,13 @@ if (container) {
     roomId = 'focus-1';
   }
 
-  // Находим комнату в массиве объектов:
+  // Находим комнату в массиве через forEach:
   let room = null;
-  for (let i = 0; i < OFFICE_ROOMS.length; i++) {
-    if (OFFICE_ROOMS[i].id === roomId) {
-      room = OFFICE_ROOMS[i];
-      break;
+  OFFICE_ROOMS.forEach(function (item) {
+    if (item.id === roomId) {
+      room = item;
     }
-  }
+  });
 
   if (!room) {
     container.innerHTML = `

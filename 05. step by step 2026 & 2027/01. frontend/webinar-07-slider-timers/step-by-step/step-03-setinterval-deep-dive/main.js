@@ -14,13 +14,13 @@ function showSlide(index) {
     currentIndex = index;
   }
 
-  // 1. Снимаем класс active со всех слайдов и точек:
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].classList.remove('active');
-  }
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].classList.remove('active');
-  }
+  // 1. Снимаем класс active со всех слайдов и точек через forEach:
+  slides.forEach(function (slide) {
+    slide.classList.remove('active');
+  });
+  dots.forEach(function (dot) {
+    dot.classList.remove('active');
+  });
 
   // 2. Активируем нужный слайд и точку:
   slides[currentIndex].classList.add('active');

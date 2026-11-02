@@ -20,12 +20,11 @@ function renderBookings() {
   }
 
   let html = '';
-  for (let i = 0; i < list.length; i++) {
-    const b = list[i];
+  list.forEach(function (b) {
     const title = b.roomTitle || 'Офисная комната';
 
     html += `
-      <div class="booking-item">
+      <div class="booking-card">
         <div class="booking-info">
           <h3>${title}</h3>
           <p class="booking-meta">Дата: ${b.date} | Часов: ${b.hours} | Итого: <strong>${b.totalPrice} ₽</strong></p>
@@ -33,7 +32,7 @@ function renderBookings() {
         <button class="btn btn-danger" onclick="cancelBooking('${b.id}')">Отменить</button>
       </div>
     `;
-  }
+  });
 
   container.innerHTML = html;
 }
@@ -46,11 +45,11 @@ window.cancelBooking = function (id) {
   }
 
   const updated = [];
-  for (let i = 0; i < list.length; i++) {
-    if (list[i].id !== id) {
-      updated.push(list[i]);
+  list.forEach(function (item) {
+    if (item.id !== id) {
+      updated.push(item);
     }
-  }
+  });
 
   localStorage.setItem('smartoffice_bookings', JSON.stringify(updated));
   renderBookings();
