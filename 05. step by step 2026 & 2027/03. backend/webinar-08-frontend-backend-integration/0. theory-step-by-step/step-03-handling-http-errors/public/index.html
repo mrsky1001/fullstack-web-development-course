@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Шаг 3 — Проверка response.status</title>
+</head>
+<body>
+  <h2>Проверка кодов ответа 401 и response.ok</h2>
+  <button type="button" id="checkBtn">Запросить закрытый маршрут</button>
+  <p id="messageBox"></p>
+
+  <script>
+    const checkBtn = document.getElementById('checkBtn');
+    const messageBox = document.getElementById('messageBox');
+
+    checkBtn.addEventListener('click', async function () {
+      try {
+        // СВЯЗЬ С БЭКЕНДОМ: обращаемся к app.get('/api/protected-demo', ...) в файле ../server.js (всегда отдаёт 401)
+        const response = await fetch('/api/protected-demo');
+        const data = await response.json();
+
+        if (response.status === 401) {
+          messageBox.textContent = 'Код 401: ' + data.error + ' (делаем переход на login.html)';
+          return;
+        }
+
+        if (response.ok) {
+          messageBox.textContent = 'Успех!';
+        }
+      } catch (err) {
+        messageBox.textContent = 'Сервер выключен!';
+      }
+    });
+  </script>
+</body>
+</html>

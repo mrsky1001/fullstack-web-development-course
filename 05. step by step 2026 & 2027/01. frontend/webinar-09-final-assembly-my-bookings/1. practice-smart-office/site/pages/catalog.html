@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РљР°С‚Р°Р»РѕРі РѕС„РёСЃРѕРІ вЂ” РЎРјР°СЂС‚РћС„РёСЃ</title>
+  <!-- РџРѕРґРєР»СЋС‡РµРЅРёРµ С€СЂРёС„С‚Р° Inter С‡РµСЂРµР· Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+  <script src="../js/data.js"></script>
+</head>
+<body>
+  <!-- РЎРµРјР°РЅС‚РёС‡РµСЃРєРёР№ С‚РµРі header РѕР±РѕР·РЅР°С‡Р°РµС‚ РІРµСЂС…РЅСЋСЋ С€Р°РїРєСѓ СЃР°Р№С‚Р° -->
+  <header class="header">
+    <div class="container header-container">
+      <!-- Р›РѕРіРѕС‚РёРї РІРµРґРµС‚ РЅР° РіР»Р°РІРЅСѓСЋ СЃС‚СЂР°РЅРёС†Сѓ РїСЂРё РєР»РёРєРµ -->
+      <a href="../index.html" class="logo">
+        <img src="../img/logo.svg" alt="Р›РѕРіРѕС‚РёРї" class="logo-icon">
+        <span>РЎРјР°СЂС‚РћС„РёСЃ</span>
+      </a>
+      <!-- РўРµРі nav РіСЂСѓРїРїРёСЂСѓРµС‚ РЅР°РІРёРіР°С†РёРѕРЅРЅС‹Рµ СЃСЃС‹Р»РєРё -->
+      <nav class="nav">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Р“Р»Р°РІРЅР°СЏ</a></li>
+          <li><a href="../pages/catalog.html" class="nav-link active">РљР°С‚Р°Р»РѕРі</a></li>
+          <li id="myBookingsNavItem"><a href="../pages/my-bookings.html" class="nav-link">РњРѕРё Р±СЂРѕРЅРёСЂРѕРІР°РЅРёСЏ</a></li>
+          <li><a href="../pages/login.html" class="nav-link nav-btn" id="authNavBtn">Р’РѕР№С‚Рё</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <h1 class="page-title">РљР°С‚Р°Р»РѕРі РѕС„РёСЃРЅС‹С… РїСЂРѕСЃС‚СЂР°РЅСЃС‚РІ</h1>
+      <p class="page-subtitle">Р’С‹Р±РµСЂРёС‚Рµ РїРѕРґС…РѕРґСЏС‰РµРµ РїРѕРјРµС‰РµРЅРёРµ РґР»СЏ РёРЅРґРёРІРёРґСѓР°Р»СЊРЅРѕР№ СЂР°Р±РѕС‚С‹ РёР»Рё РєРѕРјР°РЅРґРЅС‹С… РІСЃС‚СЂРµС‡</p>
+
+      <div class="catalog-toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="РџРѕРёСЃРє РїРѕ РЅР°Р·РІР°РЅРёСЋ РѕС„РёСЃР°...">
+        <div class="sort-actions">
+          <select id="sortSelect" class="sort-select">
+            <option value="default">РџРѕ СѓРјРѕР»С‡Р°РЅРёСЋ</option>
+            <option value="price-asc">Р¦РµРЅР°: РїРѕ РІРѕР·СЂР°СЃС‚Р°РЅРёСЋ в†‘</option>
+            <option value="price-desc">Р¦РµРЅР°: РїРѕ СѓР±С‹РІР°РЅРёСЋ в†“</option>
+          </select>
+          <button id="sortAsc" class="btn btn-outline">Р¦РµРЅР° в†‘</button>
+          <button id="sortDesc" class="btn btn-outline">Р¦РµРЅР° в†“</button>
+        </div>
+      </div>
+
+      <div class="rooms-grid" id="catalogContainer"></div>
+    </div>
+  </main>
+
+  <!-- РЎРµРјР°РЅС‚РёС‡РµСЃРєРёР№ С‚РµРі footer РѕР±РѕР·РЅР°С‡Р°РµС‚ РїРѕРґРІР°Р» СЃС‚СЂР°РЅРёС†С‹ СЃ РєРѕРЅС‚Р°РєС‚Р°РјРё Рё РєРѕРїРёСЂР°Р№С‚РѕРј -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-info">
+        <p><strong>РЎРјР°СЂС‚РћС„РёСЃ</strong> вЂ” РЎРµСЂРІРёСЃ Р±СЂРѕРЅРёСЂРѕРІР°РЅРёСЏ РѕС„РёСЃРЅС‹С… РєРѕРјРЅР°С‚</p>
+        <p>В© 2026 РЎРјР°СЂС‚РћС„РёСЃ. Р’СЃРµ РїСЂР°РІР° Р·Р°С‰РёС‰РµРЅС‹.</p>
+      </div>
+      <div class="footer-contacts">
+        <p>Email: <a href="mailto:info@smartoffice.ru">info@smartoffice.ru</a></p>
+        <p>РўРµР»РµС„РѕРЅ: <a href="tel:+78005553535">+7 (800) 555-35-35</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+<script src="../js/navigation.js"></script>
+<script src="../js/slider.js"></script>
+<script src="../js/catalog.js"></script>
+<script src="../js/filters.js"></script>
+<script src="../js/booking.js"></script>
+<script src="../js/my-bookings.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/main.js"></script>
+</html>

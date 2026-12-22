@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Шаг 2 — fetch POST</title>
+</head>
+<body>
+  <h2>Добавление записи через fetch POST</h2>
+  <form id="addForm">
+    <input type="text" id="titleInput" placeholder="Новый предмет">
+    <button type="submit">Добавить</button>
+  </form>
+  <p id="statusText"></p>
+  <ul id="itemsList"></ul>
+
+  <script>
+    const form = document.getElementById('addForm');
+    const titleInput = document.getElementById('titleInput');
+    const statusText = document.getElementById('statusText');
+    const itemsList = document.getElementById('itemsList');
+
+    function renderItems(list) {
+      let html = '';
+      list.forEach(function (name) {
+        html += '<li>' + name + '</li>';
+      });
+      itemsList.innerHTML = html;
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      // 1. Формируем объект с данными формы для отправки на сервер
+      const newItemData = {
+        title: titleInput.value
+      };
+
+      // 2. СВЯЗЬ С БЭКЕНДОМ: отправляем JSON на маршрут app.post('/api/items', ...) в файле ../server.js
+      // На сервере его разбирает app.use(express.json()), а credentials: 'include' передаёт cookie сессии
+      const response = await fetch('/api/items', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(newItemData)
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        statusText.textContent = data.message;
+        titleInput.value = '';
+        renderItems(data.items);
+      } else {
+        statusText.textContent = 'Ошибка: ' + data.error;
+      }
+    });
+  </script>
+</body>
+</html>

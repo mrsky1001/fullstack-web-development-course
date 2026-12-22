@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Шаг 1 — fetch GET</title>
+</head>
+<body>
+  <h2>Загрузка данных с сервера через fetch()</h2>
+  <button type="button" id="loadBtn">Загрузить фрукты</button>
+  <ul id="fruitsList"></ul>
+
+  <script>
+    const loadBtn = document.getElementById('loadBtn');
+    const fruitsList = document.getElementById('fruitsList');
+
+    loadBtn.addEventListener('click', async function () {
+      // СВЯЗЬ С БЭКЕНДОМ: запрашиваем маршрут app.get('/api/fruits', ...) из файла ../server.js
+      // fetch(...) — встроенная функция браузера для отправки HTTP-запросов на сервер
+      const response = await fetch('/api/fruits');
+      const fruits = await response.json();
+
+      let html = '';
+      fruits.forEach(function (item) {
+        html += '<li>' + item.name + ' — ' + item.price + ' руб.</li>';
+      });
+      fruitsList.innerHTML = html;
+    });
+  </script>
+</body>
+</html>
