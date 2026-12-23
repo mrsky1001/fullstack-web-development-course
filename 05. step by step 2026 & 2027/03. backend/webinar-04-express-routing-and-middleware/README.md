@@ -57,7 +57,11 @@ npm run dev
    - `http://localhost:3000/api/rooms/999` — ошибка `404` («Комната не найдена»);
    - `http://localhost:3000/api/bookings` — список 2 тестовых заявок.
 2. Посмотрите в консоль терминала — `loggerMiddleware` печатает каждый входящий запрос.
-3. Проверьте `POST /api/bookings` в Postman или в консоли браузера (`F12 -> Console` на странице `http://localhost:3000`):
+3. Проверьте `POST /api/bookings` и `DELETE /api/bookings/:id` через **специальный API-клиент** (подробное руководство — в презентации [`4.2 webinar-api-testing-tools.pdf`](./4.2%20webinar-api-testing-tools.pdf)):
+   - **Postman** ([postman.com/downloads](https://www.postman.com/downloads/)) — рекомендуемый десктоп-клиент (выбирайте `Body -> raw -> JSON`, **не** `x-www-form-urlencoded`);
+   - **Thunder Client** или **REST Client** (`.http`-файлы) — расширения прямо внутри VS Code без регистрации;
+   - **Bruno** ([usebruno.com](https://www.usebruno.com/)) или **Insomnia** — лёгкие локальные альтернативы Postman;
+   - Либо без установки программ — в консоли браузера (`F12 -> Console` на странице `http://localhost:3000`):
    ```javascript
    fetch('/api/bookings', {
      method: 'POST',
