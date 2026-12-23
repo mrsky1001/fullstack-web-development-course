@@ -32,7 +32,7 @@
 smartoffice-fullstack/
 ├── database/
 │   ├── schema.sql                  # Структура БД smartoffice (из курса БД)
-│   └── seed.sql                    # 6 комнат, admin / 12345 и 2 заявки
+│   └── seed.sql                    # 6 комнат, 12 удобств, 3 юзера и 6 заявок
 ├── backend/
 │   ├── package.json                # 5 зависимостей + nodemon для разработки
 │   ├── server.js                   # Точка входа сервера (порт 3000)
